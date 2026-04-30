@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+    <h2 style="margin-bottom: 0;">Subjects</h2>
+    <a href="/subject/new" class="btn btn-primary" style="width: auto;">+ Add Subject</a>
+</div>
+
+<% if (subjects.length > 0) { %>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject Name</th>
+                    <th>Price</th>
+                    <th>Teacher</th>
+                    <th>Units</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% subjects.forEach(subject => { %>
+                    <tr>
+                        <td><strong><%= subject.subjectName %></strong></td>
+                        <td>$<%= subject.price %></td>
+                        <td><%= subject.teacherName %></td>
+                        <td><%= subject.units %></td>
+                        <td><a href="/subject/<%= subject._id %>/edit" class="action-link">Edit</a></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<% } else { %>
+    <div class="empty-state">
+        <p>No subjects found. Add them manually via database to test editing.</p>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>

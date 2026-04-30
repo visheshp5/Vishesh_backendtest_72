@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+    <h2>Edit Subject</h2>
+
+    <% if (error) { %>
+        <div class="error-message"><%= error %></div>
+    <% } %>
+
+    <form action="/subject/<%= subject._id %>/edit" method="POST">
+        <div class="form-group">
+            <label>Subject Name (Cannot be edited)</label>
+            <input type="text" value="<%= subject.subjectName %>" disabled>
+        </div>
+        <div class="form-group">
+            <label>Price</label>
+            <input type="number" name="price" value="<%= subject.price %>" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label>Image URL</label>
+            <input type="text" name="image" value="<%= subject.image || '' %>">
+        </div>
+        <div class="form-group">
+            <label>Teacher Name</label>
+            <input type="text" name="teacherName" value="<%= subject.teacherName %>" required>
+        </div>
+        <div class="form-group">
+            <label>Units</label>
+            <input type="number" name="units" value="<%= subject.units %>" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Subject</button>
+        <a href="/subject" class="btn btn-secondary" style="display: block; text-align: center;">Cancel</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+    <h2>Add New Subject</h2>
+
+    <% if (error) { %>
+        <div class="error-message"><%= error %></div>
+    <% } %>
+
+    <form action="/subject" method="POST">
+        <div class="form-group">
+            <label>Subject Name</label>
+            <input type="text" name="subjectName" required>
+        </div>
+        <div class="form-group">
+            <label>Price</label>
+            <input type="number" name="price" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label>Image URL (optional)</label>
+            <input type="text" name="image">
+        </div>
+        <div class="form-group">
+            <label>Teacher Name</label>
+            <input type="text" name="teacherName" required>
+        </div>
+        <div class="form-group">
+            <label>Units</label>
+            <input type="number" name="units" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Subject</button>
+        <a href="/subject" class="btn btn-secondary" style="display: block; text-align: center;">Cancel</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>
